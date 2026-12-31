@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance List</title>
+</head>
+<body>
+  <h1>Attendance List</h1>
+
+  <form id="form">
+    <input id="name" placeholder="Your name" required>
+    <button>I am here</button>
+  </form>
+
+  <table border="1" cellpadding="6">
+    <thead>
+      <tr><th>No.</th><th>Name</th><th>Time</th></tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById("form");
+    const nameBox = document.getElementById("name");
+    const list = document.getElementById("list");
+
+    let records = JSON.parse(localStorage.getItem("attendance")) || [];
+
+    function showRecords() {
+      list.innerHTML = "";
+      records.forEach(function (person, index) {
+        const row = list.insertRow();
+        row.insertCell().textContent = index + 1;
+        row.insertCell().textContent = person.name;
+        row.insertCell().textContent = person.time;
+      });
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = nameBox.value.trim();
+      if (name === "") return;
+
+      records.push({ name: name, time: new Date().toLocaleString() });
+      localStorage.setItem("attendance", JSON.stringify(records));
+      nameBox.value = "";
+      showRecords();
+    });
+
+    showRecords();
+  </script>
+</body>
+</html>
