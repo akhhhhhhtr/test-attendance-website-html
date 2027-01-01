@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  background: #f4f6f1;
+  color: #173c32;
+  margin: 0;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+main { max-width: 62rem; margin: 0 auto; padding: 3rem 4%; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2.6rem; letter-spacing: -.05em; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; overflow-wrap: anywhere; }
+p, footer, .status, .number { color: #50665d; font-size: .9rem; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-weight: 700; font-size: .75rem; }
+header, .heading, li, .identity, form, .date-picker {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+header, .heading, li { justify-content: space-between; flex-wrap: wrap; }
+header { margin-bottom: 2rem; }
+header form { display: block; }
+label { font-size: .85rem; font-weight: 650; }
+.date-picker { margin-top: .25rem; flex-wrap: wrap; }
+a { color: #12624c; }
+strong { color: #12624c; font-size: .9rem; }
+ul {
+  background: white;
+  list-style: none;
+  padding: 0;
+  border: 1px solid #d6e1d9;
+  border-radius: 1rem;
+}
+li { padding: 1rem; gap: 1rem; }
+li + li { border-top: 1px solid #e1e8e2; }
+.identity { gap: 1rem; min-width: 0; }
+.number { font-variant-numeric: tabular-nums; }
+input, button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: .55rem .75rem;
+  border: 1px solid #aabbb1;
+  border-radius: .55rem;
+  min-height: 44px;
+}
+button { font-size: .9rem; font-weight: 650; cursor: pointer; }
+button:hover:enabled { border-color: #183d32; background: #f1f5f1; }
+button:disabled { cursor: default; color: #7b8981; }
+button[value="Clear"] { border-color: transparent; text-decoration: underline; }
+header button, button[aria-pressed="true"] { background: #14634d; border-color: transparent; color: white; }
+button[value="Late"][aria-pressed="true"] { background: #874900; }
+button[value="Absent"][aria-pressed="true"] { background: #a23136; }
+button[value="Excused"][aria-pressed="true"] { background: #42548d; }
+header button:hover:enabled, button[aria-pressed="true"]:hover { background: #183d32; }
+:focus-visible { outline: 3px solid #3264c4; outline-offset: 3px; }
+footer { text-align: center; font-size: .8rem; }
+@media (max-width: 50rem) {
+  main { padding-top: 1.5rem; }
+  li { display: block; }
+  li form { margin-top: .75rem; display: grid; grid-template-columns: repeat(2, 1fr); }
+  button[value="Clear"] { grid-column: 1 / -1; min-height: 2rem; padding: .25rem; }
+}
