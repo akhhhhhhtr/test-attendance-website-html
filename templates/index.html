@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roll call · {{ day }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Club attendance</p>
+          <h1>Roll call</h1>
+        </div>
+        <form method="get" action="{{ url_for('index') }}">
+          <label for="day">Meeting date · WIB</label>
+          <div class="date-picker">
+            <input type="date" id="day" name="day" value="{{ day }}" required>
+            <button type="submit">Open</button>
+            {% if day != today %}<a href="{{ url_for('index') }}">Today</a>{% endif %}
+          </div>
+        </form>
+      </header>
+
+      <section aria-labelledby="roster">
+        <div class="heading">
+          <h2 id="roster">Roster · {{ day }}</h2>
+          <strong>{{ marked }} of {{ members|length }} marked</strong>
+        </div>
+        <p>Choose a status to save it immediately. Choose another to correct it.</p>
+        {# TODO 2: Show a completion message once every member is marked. #}
+        <ul>
+          {% for member in members %}
+            <li id="member-{{ member.id }}">
+              <div class="identity">
+                <span class="number">#{{ member.id }}</span>
+                <div>
+                  <h3>{{ member.name }}</h3>
+                  <span class="status">{{ member.status or "Unmarked" }}</span>
+                </div>
+              </div>
+              <form method="post" action="{{ url_for('mark', member_id=member.id) }}"
+                    aria-label="Attendance for {{ member.name }}, member {{ member.id }}">
+                <input type="hidden" name="day" value="{{ day }}">
+                {% for status in statuses %}
+                  <button type="submit" name="status" value="{{ status }}"
+                          aria-pressed="{{ 'true' if member.status == status else 'false' }}">
+                    {{ status }}
+                  </button>
+                {% endfor %}
+                <button type="submit" name="status" value="Clear"
+                        {% if not member.status %}disabled{% endif %}>Clear</button>
+              </form>
+            </li>
+          {% else %}
+            <li>No members on the roster yet.</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <footer>Practice roster · Fictional members · One roll call per day</footer>
+    </main>
+  </body>
+</html>
